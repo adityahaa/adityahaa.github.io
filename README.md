@@ -1,11 +1,18 @@
 # Aditya Hambire portfolio
 
-A static Astro and TypeScript portfolio presenting education, projects, experience, certificates, and a downloadable resume. The source uses ordinary CSS, progressive animation, and accessible HTML rather than a backend service.
+An Astro and TypeScript personal website featuring projects, experience, certificates and a downloadable resume.
+
+The website brings project explanations, background information and reviewed documents into one public reference. JSON content feeds Astro pages for the homepage, project case studies and resume, while ordinary CSS and progressive interactions provide the presentation.
+
+Static generation and explicit asset allowlists support a reviewable publishing workflow. Shared layouts keep the pages consistent, and deployment-aware metadata connects canonical URLs and the sitemap to the public site. Source, assets and deployment configuration are distributed in the existing reviewed archive.
+
+[Visit the website](https://adityahaa.github.io/) · [Run locally](#reproduce-locally) · [Source and architecture](#source-and-architecture) · [Deployment guide](docs/ARCHITECTURE.md) · [Recorded build checks](docs/VERIFICATION.md)
+
 
 
 ## Contents
 
-[Source and architecture](#source-and-architecture) · [Reproduce locally](#reproduce-locally) · [Deployment and verification](#deployment-and-verification) · [Maintenance and limitations](#maintenance-and-limitations) · [Attribution](#attribution) · [How content becomes a static portfolio](#how-content-becomes-a-static-portfolio)
+[Source and architecture](#source-and-architecture) · [Reproduce locally](#reproduce-locally) · [Deployment and verification](#deployment-and-verification) · [Maintenance and limitations](#maintenance-and-limitations) · [Attribution](#attribution) · [How content becomes a static portfolio](#how-content-becomes-a-static-portfolio) · [Licensing](#licensing)
 
 ## Source and architecture
 
@@ -82,3 +89,7 @@ aditya-hambire-portfolio-source.zip
 .github/workflows/deploy.yml manual Pages deployment
 docs/ARCHITECTURE.md          repository deployment details
 ```
+
+## Licensing
+
+A repository-wide software licence is not declared in this checkout. Existing contributor and third-party attribution remains applicable. Obtain the relevant rights-holder permission before reuse or redistribution beyond permissions already granted.
