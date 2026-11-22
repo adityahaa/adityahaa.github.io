@@ -2,6 +2,11 @@
 
 A static Astro and TypeScript portfolio presenting education, projects, experience, certificates, and a downloadable resume. The source uses ordinary CSS, progressive animation, and accessible HTML rather than a backend service.
 
+
+## Contents
+
+[Source and architecture](#source-and-architecture) · [Reproduce locally](#reproduce-locally) · [Deployment and verification](#deployment-and-verification) · [Maintenance and limitations](#maintenance-and-limitations) · [Attribution](#attribution) · [How content becomes a static portfolio](#how-content-becomes-a-static-portfolio)
+
 ## Source and architecture
 
 Reviewed source is stored in [aditya-hambire-portfolio-source.zip](aditya-hambire-portfolio-source.zip), under `portfolio/`. Content lives in `src/content/*.json`; Astro renders the homepage, project case studies, resume page, sitemap, and 404 page. `src/styles/global.css` supplies responsive styling. Project graphics are workflow illustrations, not screenshots or measured results.
@@ -40,3 +45,40 @@ Edit the JSON content and source components in an extracted working copy. Preser
 Portfolio content identifies Aditya Hambire. Git history records repository contributions. Third-party certificate issuers, project collaborators, and dependencies retain their respective attribution and rights; a displayed certificate does not imply employment or publication.
 
 Current checks and unresolved prerequisites: [verification record](docs/VERIFICATION.md).
+
+## How content becomes a static portfolio
+
+The site brings project explanations, background information and reviewed documents into a navigable public reference. Its implementation keeps content editing in JSON and presentation in Astro components. That separation allows a project summary or certificate entry to change without introducing an application server.
+
+```mermaid
+flowchart LR
+  A[JSON content] --> B[Astro layouts and pages]
+  C[Approved public assets] --> B
+  B --> D[Static HTML, CSS and JavaScript]
+  D --> E[Build and asset audits]
+  E --> F[GitHub Pages]
+```
+
+### Rendering and navigation
+
+`src/pages/index.astro` builds the main page. `src/pages/projects/[slug].astro` renders project-specific routes from content slugs, and the resume page exposes the reviewed download. `Base.astro` supplies shared layout, while sitemap and robots endpoints generate deployment-aware metadata. `SITE_URL` supplies the production base used for canonical URLs and sitemap paths.
+
+The certificate viewer has progressively enhanced interaction, and the hero treatment includes reduced-motion/static behavior. The public-file allowlist defines the exact assets allowed into a build. A separate source allowlist supports packaging the reviewable project archive. This creates an explicit boundary between editable source, approved public documents and generated output.
+
+### Build outcome and maintenance
+
+The recorded 1 November checks completed with zero Astro diagnostics across 16 files and generated 12 pages. The static audit inspected 46 output files. The public homepage also returned the expected portfolio title during that review. These dated results describe the archived source and the checks actually performed.
+
+For maintenance, edit `src/content/` for text, `src/styles/global.css` for styling and the Astro components for interaction. Changes to public assets require corresponding allowlist entries. The deployment workflow validates the source ZIP checksum before extraction, so a reviewed source update and its checksum belong together.
+
+```text
+aditya-hambire-portfolio-source.zip
+  portfolio/src/content/     profile, projects, homepage and certificates
+  portfolio/src/components/  reusable presentation and viewers
+  portfolio/src/layouts/     shared page layout
+  portfolio/src/pages/       static routes and metadata endpoints
+  portfolio/public/          approved downloadable/image assets
+  portfolio/scripts/         build, asset audit and packaging helpers
+.github/workflows/deploy.yml manual Pages deployment
+docs/ARCHITECTURE.md          repository deployment details
+```
