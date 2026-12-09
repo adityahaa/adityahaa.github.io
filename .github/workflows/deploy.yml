@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Verify and extract approved source
         run: |
-          echo "10cdd49cbeab6c18d9718bf30a847ca7033d77488bf39a0220ef61674eb23bfb  aditya-hambire-portfolio-source.zip" | sha256sum --check
+          echo "aaa94c4543da2f4444f8b1238b54d071e4fbca1ede77ce0bd2f0708f4913bad5  aditya-hambire-portfolio-source.zip" | sha256sum --check
           unzip -q aditya-hambire-portfolio-source.zip
       - name: Check, build, audit and upload
         uses: withastro/action@v6
